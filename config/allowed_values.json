@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "description": "Allowed canonical domain values and normalization mappings observed across PolicySync regional feeds.",
+  "regions": [
+    "England",
+    "Scotland",
+    "Wales"
+  ],
+  "policy_types": [
+    "Building",
+    "Commercial",
+    "Contents",
+    "Health",
+    "Home",
+    "Landlord",
+    "Life",
+    "Motor",
+    "Pet",
+    "Travel"
+  ],
+  "statuses": [
+    "Active",
+    "Cancelled",
+    "Expired",
+    "Lapsed",
+    "Pending"
+  ],
+  "currencies": [
+    "GBP"
+  ],
+  "regional_reference_values": {
+    "scotland_cities": [
+      "Aberdeen",
+      "Dundee",
+      "Edinburgh",
+      "Glasgow",
+      "Inverness",
+      "Perth",
+      "Stirling"
+    ],
+    "scotland_broker_codes": [
+      "BRK-101",
+      "BRK-104",
+      "BRK-112",
+      "BRK-118",
+      "BRK-205",
+      "BRK-214",
+      "BRK-229",
+      "BRK-307",
+      "BRK-319",
+      "BRK-402",
+      "BRK-415",
+      "BRK-508"
+    ]
+  },
+  "boolean_mappings": {
+    "renewal_flag": {
+      "match_mode": "trim_lowercase",
+      "true_values": ["true", "y", "yes", "1"],
+      "false_values": ["false", "n", "no", "0"]
+    }
+  }
+}

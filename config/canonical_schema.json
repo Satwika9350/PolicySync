@@ -1,0 +1,171 @@
+{
+  "schema_name": "policysync_canonical_policy",
+  "version": "1.0.0",
+  "target_table": "policies_processed",
+  "storage_format": "parquet",
+  "partition_keys": ["region"],
+  "primary_key": "policy_id",
+  "columns": [
+    {
+      "name": "policy_id",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": false,
+      "description": "Unique regional policy identifier (e.g., ENG-0003034, SCO-0002034, WAL-0004078).",
+      "normalization": ["trim", "uppercase"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "customer_id",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": true,
+      "description": "Source customer identifier. Present in England only; null for Scotland and Wales.",
+      "normalization": ["trim", "uppercase"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "customer_name",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": false,
+      "description": "Policyholder or insured full name.",
+      "normalization": ["trim", "collapse_whitespace", "title_case"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "policy_type",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": false,
+      "description": "Standardized insurance policy category.",
+      "normalization": ["trim", "title_case"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "premium_amount",
+      "data_type": "decimal(12,2)",
+      "athena_type": "decimal(12,2)",
+      "nullable": false,
+      "description": "Normalized positive policy premium amount in GBP.",
+      "normalization": ["trim", "strip_currency_symbols", "remove_thousands_commas", "cast_decimal_12_2"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "currency",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": false,
+      "description": "ISO 4217 3-letter currency code.",
+      "normalization": ["trim", "uppercase"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "start_date",
+      "data_type": "date",
+      "athena_type": "date",
+      "nullable": false,
+      "description": "Policy start/effective/commencement date in ISO YYYY-MM-DD format.",
+      "normalization": ["trim", "parse_regional_date_to_iso"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "end_date",
+      "data_type": "date",
+      "athena_type": "date",
+      "nullable": false,
+      "description": "Policy end/expiry date in ISO YYYY-MM-DD format.",
+      "normalization": ["trim", "parse_regional_date_to_iso"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "status",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": false,
+      "description": "Current standardized policy lifecycle status.",
+      "normalization": ["trim", "title_case"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "postcode",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": true,
+      "description": "Normalized UK postcode (uppercase with single space before inward code). Present in England and Scotland only.",
+      "normalization": ["trim", "uppercase", "format_uk_postcode"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "city",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": true,
+      "description": "Policyholder city. Present in Scotland only; null for England and Wales.",
+      "normalization": ["trim", "title_case"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "broker_code",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": true,
+      "description": "Broker identifier (e.g., BRK-118). Present in Scotland only; null for England and Wales.",
+      "normalization": ["trim", "uppercase"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "renewal_flag",
+      "data_type": "boolean",
+      "athena_type": "boolean",
+      "nullable": true,
+      "description": "Normalized auto-renewal flag. Present in Scotland only; null for England and Wales.",
+      "normalization": ["trim", "map_boolean_token"],
+      "source_kind": "mapped"
+    },
+    {
+      "name": "region",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": false,
+      "description": "UK source region partition key derived from input dataset (England, Scotland, Wales).",
+      "normalization": ["derive_from_source_file"],
+      "source_kind": "derived"
+    },
+    {
+      "name": "source_file",
+      "data_type": "string",
+      "athena_type": "string",
+      "nullable": false,
+      "description": "Original S3/CSV filename for data lineage.",
+      "normalization": ["metadata_lineage"],
+      "source_kind": "derived"
+    },
+    {
+      "name": "ingestion_timestamp",
+      "data_type": "timestamp",
+      "athena_type": "timestamp",
+      "nullable": false,
+      "description": "UTC timestamp when the record was processed by AWS Glue ETL.",
+      "normalization": ["current_utc_timestamp"],
+      "source_kind": "derived"
+    }
+  ],
+  "quarantine_extra_columns": [
+    {
+      "name": "quarantine_reason",
+      "data_type": "string",
+      "description": "Primary validation rule ID that caused the record to be quarantined."
+    },
+    {
+      "name": "quarantine_reasons",
+      "data_type": "array<string>",
+      "description": "All validation rule IDs triggered by the record."
+    },
+    {
+      "name": "source_row_number",
+      "data_type": "bigint",
+      "description": "1-indexed data row number within the original CSV file (excluding header)."
+    }
+  ]
+}

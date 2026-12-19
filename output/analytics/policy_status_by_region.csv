@@ -1,0 +1,16 @@
+region,status,policy_count,pct_of_region,total_premium,avg_premium
+England,Active,5368,59.64,8446070.94,1573.41
+England,Expired,1633,18.14,2384779.75,1460.37
+England,Cancelled,950,10.56,1540457.38,1621.53
+England,Pending,620,6.89,1007657.02,1625.25
+England,Lapsed,429,4.77,622302.4,1450.59
+Scotland,Active,5389,59.88,8361662.93,1551.62
+Scotland,Expired,1672,18.58,2843578.4,1700.7
+Scotland,Cancelled,866,9.62,1345414.49,1553.6
+Scotland,Pending,611,6.79,955607.47,1564.01
+Scotland,Lapsed,462,5.13,739148.07,1599.89
+Wales,Active,5321,59.12,8287376.25,1557.48
+Wales,Expired,1616,17.96,2626737.44,1625.46
+Wales,Cancelled,963,10.7,1507017.42,1564.92
+Wales,Pending,641,7.12,1071236.85,1671.2
+Wales,Lapsed,459,5.1,818346.22,1782.89

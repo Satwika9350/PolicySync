@@ -1,0 +1,344 @@
+{
+  "batch_id": "batch_eng_sco_wal_03cdaa9d2896",
+  "generated_at": "2026-12-19T09:49:15.064130+00:00",
+  "sources": {
+    "processed_dir": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\processed",
+    "quarantine_dir": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\quarantine",
+    "audit_file": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\audit\\batch_id=batch_eng_sco_wal_03cdaa9d2896\\processing_summary.json"
+  },
+  "data_quality_kpis": {
+    "total_records": 30000,
+    "valid_records": 27000,
+    "quarantined_records": 3000,
+    "validation_pass_rate_pct": 90.0,
+    "rejection_rate_pct": 10.0,
+    "unique_valid_policy_ids": 27000,
+    "multi_error_rows": 0,
+    "total_error_occurrences": 3000,
+    "unparseable_processed_start_dates": 0
+  },
+  "reconciliation": {
+    "reconciles_with_audit": true,
+    "global": {
+      "parquet_valid": 27000,
+      "parquet_quarantined": 3000,
+      "parquet_total": 30000,
+      "audit_valid": 27000,
+      "audit_quarantined": 3000,
+      "audit_input": 30000
+    },
+    "by_region": {
+      "England": {
+        "parquet_valid": 9000,
+        "parquet_quarantined": 1000,
+        "parquet_total": 10000,
+        "audit_valid": 9000,
+        "audit_quarantined": 1000,
+        "audit_total": 10000,
+        "matches": true
+      },
+      "Scotland": {
+        "parquet_valid": 9000,
+        "parquet_quarantined": 1000,
+        "parquet_total": 10000,
+        "audit_valid": 9000,
+        "audit_quarantined": 1000,
+        "audit_total": 10000,
+        "matches": true
+      },
+      "Wales": {
+        "parquet_valid": 9000,
+        "parquet_quarantined": 1000,
+        "parquet_total": 10000,
+        "audit_valid": 9000,
+        "audit_quarantined": 1000,
+        "audit_total": 10000,
+        "matches": true
+      }
+    },
+    "discrepancies": []
+  },
+  "regional_policy_distribution": [
+    {
+      "region": "England",
+      "valid_policies": 9000,
+      "quarantined_policies": 1000,
+      "total_records": 10000,
+      "valid_pct": 90.0,
+      "rejected_pct": 10.0,
+      "share_of_valid_pct": 33.33,
+      "share_of_total_pct": 33.33
+    },
+    {
+      "region": "Scotland",
+      "valid_policies": 9000,
+      "quarantined_policies": 1000,
+      "total_records": 10000,
+      "valid_pct": 90.0,
+      "rejected_pct": 10.0,
+      "share_of_valid_pct": 33.33,
+      "share_of_total_pct": 33.33
+    },
+    {
+      "region": "Wales",
+      "valid_policies": 9000,
+      "quarantined_policies": 1000,
+      "total_records": 10000,
+      "valid_pct": 90.0,
+      "rejected_pct": 10.0,
+      "share_of_valid_pct": 33.33,
+      "share_of_total_pct": 33.33
+    }
+  ],
+  "premium_by_region": [
+    {
+      "region": "Wales",
+      "currency": "GBP",
+      "valid_policies": 9000,
+      "non_null_premium_count": 9000,
+      "missing_premium_count": 0,
+      "total_premium": 14310714.18,
+      "avg_premium": 1590.08,
+      "median_premium": 919.86,
+      "min_premium": 45.06,
+      "max_premium": 12481.54,
+      "stddev_premium": 2127.06,
+      "share_of_total_premium_pct": 33.63
+    },
+    {
+      "region": "Scotland",
+      "currency": "GBP",
+      "valid_policies": 9000,
+      "non_null_premium_count": 9000,
+      "missing_premium_count": 0,
+      "total_premium": 14245411.36,
+      "avg_premium": 1582.82,
+      "median_premium": 921.98,
+      "min_premium": 45.14,
+      "max_premium": 12475.11,
+      "stddev_premium": 2143.31,
+      "share_of_total_premium_pct": 33.47
+    },
+    {
+      "region": "England",
+      "currency": "GBP",
+      "valid_policies": 9000,
+      "non_null_premium_count": 9000,
+      "missing_premium_count": 0,
+      "total_premium": 14001267.49,
+      "avg_premium": 1555.7,
+      "median_premium": 917.46,
+      "min_premium": 45.3,
+      "max_premium": 12490.01,
+      "stddev_premium": 2101.68,
+      "share_of_total_premium_pct": 32.9
+    },
+    {
+      "region": "TOTAL",
+      "currency": "GBP",
+      "valid_policies": 27000,
+      "non_null_premium_count": 27000,
+      "missing_premium_count": 0,
+      "total_premium": 42557393.03,
+      "avg_premium": 1576.2,
+      "median_premium": 919.54,
+      "min_premium": 45.06,
+      "max_premium": 12490.01,
+      "stddev_premium": 2124.06,
+      "share_of_total_premium_pct": 100.0
+    }
+  ],
+  "policy_type_distribution": [
+    {
+      "policy_type": "Landlord",
+      "policy_count": 2772,
+      "pct_of_valid": 10.27,
+      "total_premium": 3771485.23,
+      "avg_premium": 1360.56
+    },
+    {
+      "policy_type": "Pet",
+      "policy_count": 2757,
+      "pct_of_valid": 10.21,
+      "total_premium": 1501895.05,
+      "avg_premium": 544.76
+    },
+    {
+      "policy_type": "Travel",
+      "policy_count": 2727,
+      "pct_of_valid": 10.1,
+      "total_premium": 644658.32,
+      "avg_premium": 236.4
+    },
+    {
+      "policy_type": "Home",
+      "policy_count": 2718,
+      "pct_of_valid": 10.07,
+      "total_premium": 2782569.68,
+      "avg_premium": 1023.76
+    },
+    {
+      "policy_type": "Contents",
+      "policy_count": 2714,
+      "pct_of_valid": 10.05,
+      "total_premium": 1064798.45,
+      "avg_premium": 392.34
+    },
+    {
+      "policy_type": "Life",
+      "policy_count": 2707,
+      "pct_of_valid": 10.03,
+      "total_premium": 2495533.89,
+      "avg_premium": 921.88
+    },
+    {
+      "policy_type": "Motor",
+      "policy_count": 2686,
+      "pct_of_valid": 9.95,
+      "total_premium": 4399073.49,
+      "avg_premium": 1637.78
+    },
+    {
+      "policy_type": "Commercial",
+      "policy_count": 2648,
+      "pct_of_valid": 9.81,
+      "total_premium": 17961681.04,
+      "avg_premium": 6783.11
+    },
+    {
+      "policy_type": "Health",
+      "policy_count": 2637,
+      "pct_of_valid": 9.77,
+      "total_premium": 5330554.94,
+      "avg_premium": 2021.45
+    },
+    {
+      "policy_type": "Building",
+      "policy_count": 2634,
+      "pct_of_valid": 9.76,
+      "total_premium": 2605142.94,
+      "avg_premium": 989.04
+    }
+  ],
+  "policy_status_distribution": [
+    {
+      "status": "Active",
+      "policy_count": 16078,
+      "pct_of_valid": 59.55,
+      "total_premium": 25095110.12,
+      "avg_premium": 1560.84
+    },
+    {
+      "status": "Expired",
+      "policy_count": 4921,
+      "pct_of_valid": 18.23,
+      "total_premium": 7855095.59,
+      "avg_premium": 1596.24
+    },
+    {
+      "status": "Cancelled",
+      "policy_count": 2779,
+      "pct_of_valid": 10.29,
+      "total_premium": 4392889.29,
+      "avg_premium": 1580.74
+    },
+    {
+      "status": "Pending",
+      "policy_count": 1872,
+      "pct_of_valid": 6.93,
+      "total_premium": 3034501.34,
+      "avg_premium": 1620.99
+    },
+    {
+      "status": "Lapsed",
+      "policy_count": 1350,
+      "pct_of_valid": 5.0,
+      "total_premium": 2179796.69,
+      "avg_premium": 1614.66
+    }
+  ],
+  "validation_error_frequency": [
+    {
+      "error_code": "R008_NUMERIC_PREMIUM",
+      "failure_count": 600,
+      "pct_of_failures": 20.0,
+      "pct_of_input_records": 2.0
+    },
+    {
+      "error_code": "R009_POSITIVE_PREMIUM",
+      "failure_count": 600,
+      "pct_of_failures": 20.0,
+      "pct_of_input_records": 2.0
+    },
+    {
+      "error_code": "R001_REQUIRED_POLICY_ID",
+      "failure_count": 450,
+      "pct_of_failures": 15.0,
+      "pct_of_input_records": 1.5
+    },
+    {
+      "error_code": "R011_VALID_START_DATE",
+      "failure_count": 330,
+      "pct_of_failures": 11.0,
+      "pct_of_input_records": 1.1
+    },
+    {
+      "error_code": "R003_DUPLICATE_POLICY_ID",
+      "failure_count": 300,
+      "pct_of_failures": 10.0,
+      "pct_of_input_records": 1.0
+    },
+    {
+      "error_code": "R004_REQUIRED_CUSTOMER_NAME",
+      "failure_count": 300,
+      "pct_of_failures": 10.0,
+      "pct_of_input_records": 1.0
+    },
+    {
+      "error_code": "R007_REQUIRED_PREMIUM",
+      "failure_count": 300,
+      "pct_of_failures": 10.0,
+      "pct_of_input_records": 1.0
+    },
+    {
+      "error_code": "R013_DATE_ORDER",
+      "failure_count": 120,
+      "pct_of_failures": 4.0,
+      "pct_of_input_records": 0.4
+    }
+  ],
+  "monthly_commencement_trends_count": 66,
+  "scotland_optional_summary": {
+    "valid_scotland_policies": 9000,
+    "city_distribution": {
+      "(Missing)": 690,
+      "Aberdeen": 1211,
+      "Dundee": 1147,
+      "Edinburgh": 1241,
+      "Glasgow": 1145,
+      "Inverness": 1126,
+      "Perth": 1223,
+      "Stirling": 1217
+    },
+    "renewal_flag": {
+      "true_count": 5010,
+      "false_count": 3990,
+      "missing_count": 0,
+      "renewal_rate_pct": 55.67
+    }
+  },
+  "output_files": [
+    "regional_policy_distribution.csv",
+    "premium_by_region.csv",
+    "policy_type_distribution.csv",
+    "policy_type_by_region.csv",
+    "policy_status_distribution.csv",
+    "policy_status_by_region.csv",
+    "validation_error_frequency.csv",
+    "validation_errors_by_region.csv",
+    "monthly_commencement_trends.csv",
+    "monthly_trends_by_region.csv",
+    "business_analytics_summary.json",
+    "business_insights_report.md"
+  ]
+}

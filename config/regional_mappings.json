@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "description": "Source-to-canonical column mappings for PolicySync regional CSV feeds.",
+  "regions": {
+    "England": {
+      "source_file": "England_Policies.csv",
+      "file_pattern": "*England*.csv",
+      "policy_id_prefix": "ENG-",
+      "expected_source_column_count": 10,
+      "expected_source_columns": [
+        "PolicyID",
+        "CustomerID",
+        "CustomerName",
+        "PolicyType",
+        "Premium",
+        "StartDate",
+        "EndDate",
+        "Currency",
+        "Status",
+        "Postcode"
+      ],
+      "column_mapping": {
+        "PolicyID": "policy_id",
+        "CustomerID": "customer_id",
+        "CustomerName": "customer_name",
+        "PolicyType": "policy_type",
+        "Premium": "premium_amount",
+        "StartDate": "start_date",
+        "EndDate": "end_date",
+        "Currency": "currency",
+        "Status": "status",
+        "Postcode": "postcode"
+      },
+      "default_null_columns": [
+        "city",
+        "broker_code",
+        "renewal_flag"
+      ],
+      "derived_values": {
+        "region": "England"
+      }
+    },
+    "Scotland": {
+      "source_file": "Scotland_Policies.csv",
+      "file_pattern": "*Scotland*.csv",
+      "policy_id_prefix": "SCO-",
+      "expected_source_column_count": 12,
+      "expected_source_columns": [
+        "Customer_Name",
+        "Policy_Number",
+        "Premium_Amount",
+        "Insurance_Type",
+        "Effective_Date",
+        "City",
+        "Expiry_Date",
+        "Currency_Code",
+        "Policy_Status",
+        "Post_Code",
+        "Broker_Code",
+        "Renewal_Flag"
+      ],
+      "column_mapping": {
+        "Policy_Number": "policy_id",
+        "Customer_Name": "customer_name",
+        "Insurance_Type": "policy_type",
+        "Premium_Amount": "premium_amount",
+        "Effective_Date": "start_date",
+        "Expiry_Date": "end_date",
+        "Currency_Code": "currency",
+        "Policy_Status": "status",
+        "Post_Code": "postcode",
+        "City": "city",
+        "Broker_Code": "broker_code",
+        "Renewal_Flag": "renewal_flag"
+      },
+      "default_null_columns": [
+        "customer_id"
+      ],
+      "derived_values": {
+        "region": "Scotland"
+      }
+    },
+    "Wales": {
+      "source_file": "Wales_Policies.csv",
+      "file_pattern": "*Wales*.csv",
+      "policy_id_prefix": "WAL-",
+      "expected_source_column_count": 8,
+      "expected_source_columns": [
+        "PolicyNo",
+        "InsuredName",
+        "PolicyCategory",
+        "AnnualPremium",
+        "CommencementDate",
+        "EndDate",
+        "Currency",
+        "PolicyStatus"
+      ],
+      "column_mapping": {
+        "PolicyNo": "policy_id",
+        "InsuredName": "customer_name",
+        "PolicyCategory": "policy_type",
+        "AnnualPremium": "premium_amount",
+        "CommencementDate": "start_date",
+        "EndDate": "end_date",
+        "Currency": "currency",
+        "PolicyStatus": "status"
+      },
+      "default_null_columns": [
+        "customer_id",
+        "postcode",
+        "city",
+        "broker_code",
+        "renewal_flag"
+      ],
+      "derived_values": {
+        "region": "Wales"
+      }
+    }
+  }
+}

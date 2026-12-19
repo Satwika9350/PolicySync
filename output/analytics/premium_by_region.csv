@@ -1,0 +1,5 @@
+region,currency,valid_policies,non_null_premium_count,missing_premium_count,total_premium,avg_premium,median_premium,min_premium,max_premium,stddev_premium,share_of_total_premium_pct
+Wales,GBP,9000,9000,0,14310714.18,1590.08,919.86,45.06,12481.54,2127.06,33.63
+Scotland,GBP,9000,9000,0,14245411.36,1582.82,921.98,45.14,12475.11,2143.31,33.47
+England,GBP,9000,9000,0,14001267.49,1555.7,917.46,45.3,12490.01,2101.68,32.9
+TOTAL,GBP,27000,27000,0,42557393.03,1576.2,919.54,45.06,12490.01,2124.06,100.0

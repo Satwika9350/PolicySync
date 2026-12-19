@@ -1,0 +1,13 @@
+{
+    "--AUDIT_PREFIX":  "audit/",
+    "--QUARANTINE_PREFIX":  "quarantine/",
+    "--CONFIG_PREFIX":  "config/",
+    "--job-language":  "python",
+    "--S3_BUCKET":  "policysync-hackathon-2026-satish",
+    "--enable-continuous-cloudwatch-log":  "true",
+    "--RAW_PREFIX":  "raw/",
+    "--PROCESSED_PREFIX":  "processed/",
+    "--TempDir":  "s3://policysync-hackathon-2026-satish/temp/",
+    "--enable-metrics":  "true",
+    "--AWS_REGION":  "ap-south-1"
+}

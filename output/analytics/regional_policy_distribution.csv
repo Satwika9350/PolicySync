@@ -1,0 +1,4 @@
+region,valid_policies,quarantined_policies,total_records,valid_pct,rejected_pct,share_of_valid_pct,share_of_total_pct
+England,9000,1000,10000,90.0,10.0,33.33,33.33
+Scotland,9000,1000,10000,90.0,10.0,33.33,33.33
+Wales,9000,1000,10000,90.0,10.0,33.33,33.33

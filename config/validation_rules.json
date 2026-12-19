@@ -1,0 +1,224 @@
+{
+  "version": "1.0.0",
+  "description": "Data quality validation and quarantine rules for PolicySync AWS Glue ETL.",
+  "quarantine_strategy": {
+    "route_invalid_rows": true,
+    "preserve_first_duplicate": true,
+    "duplicate_tie_breaker": "source_row_number_asc",
+    "collect_all_failure_reasons": true
+  },
+  "rules": [
+    {
+      "rule_id": "R001_REQUIRED_POLICY_ID",
+      "field": "policy_id",
+      "rule_type": "not_null_or_empty",
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "policy_id must be present and non-empty after trimming.",
+      "observed_failures_baseline": {
+        "England": 150,
+        "Scotland": 150,
+        "Wales": 150
+      }
+    },
+    {
+      "rule_id": "R002_POLICY_ID_FORMAT",
+      "field": "policy_id",
+      "rule_type": "regex_match",
+      "pattern": "^(ENG|SCO|WAL)-\\d{7}$",
+      "regional_prefix_check": true,
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "policy_id must match regional prefix pattern (ENG-/SCO-/WAL- followed by 7 digits)."
+    },
+    {
+      "rule_id": "R003_DUPLICATE_POLICY_ID",
+      "field": "policy_id",
+      "rule_type": "unique_key",
+      "scope": "global_and_within_region",
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "Retain first occurrence of each non-empty policy_id; route subsequent duplicate records to quarantine.",
+      "observed_failures_baseline": {
+        "England": 100,
+        "Scotland": 100,
+        "Wales": 100
+      }
+    },
+    {
+      "rule_id": "R004_REQUIRED_CUSTOMER_NAME",
+      "field": "customer_name",
+      "rule_type": "not_null_or_empty",
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "customer_name must be present and non-empty after trimming.",
+      "observed_failures_baseline": {
+        "England": 100,
+        "Scotland": 100,
+        "Wales": 100
+      }
+    },
+    {
+      "rule_id": "R005_CUSTOMER_ID_FORMAT",
+      "field": "customer_id",
+      "rule_type": "regex_match_when_present",
+      "pattern": "^CUST-ENG-\\d{6}$",
+      "regions": ["England"],
+      "severity": "warning",
+      "action": "warn",
+      "description": "When provided in England, customer_id should match CUST-ENG- followed by 6 digits."
+    },
+    {
+      "rule_id": "R006_REQUIRED_POLICY_TYPE",
+      "field": "policy_type",
+      "rule_type": "allowed_value",
+      "reference": "allowed_values.json#policy_types",
+      "normalize_before_check": ["trim", "title_case"],
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "policy_type must be non-empty and match the allowed canonical list after trimming and title-casing."
+    },
+    {
+      "rule_id": "R007_REQUIRED_PREMIUM",
+      "field": "premium_amount",
+      "rule_type": "not_null_or_empty",
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "Raw premium field must not be null or blank after trimming.",
+      "observed_failures_baseline": {
+        "England": 100,
+        "Scotland": 100,
+        "Wales": 100
+      }
+    },
+    {
+      "rule_id": "R008_NUMERIC_PREMIUM",
+      "field": "premium_amount",
+      "rule_type": "numeric_after_currency_cleaning",
+      "cleaning_steps": [
+        "trim_whitespace",
+        "remove_leading_currency_code_case_insensitive_GBP",
+        "remove_pound_symbol",
+        "remove_thousands_commas",
+        "trim_whitespace"
+      ],
+      "known_invalid_tokens": ["ABC", "CALL_US", "ERROR", "FREE", "INVALID", "N/A", "NOT_SET", "PENDING", "TBD", "UNKNOWN"],
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "Cleaned premium value must parse as decimal(12,2).",
+      "observed_failures_baseline": {
+        "England": 200,
+        "Scotland": 200,
+        "Wales": 200
+      }
+    },
+    {
+      "rule_id": "R009_POSITIVE_PREMIUM",
+      "field": "premium_amount",
+      "rule_type": "greater_than",
+      "threshold": 0,
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "Parsed premium_amount must be strictly greater than 0.",
+      "observed_failures_baseline": {
+        "England": 200,
+        "Scotland": 200,
+        "Wales": 200
+      }
+    },
+    {
+      "rule_id": "R010_ALLOWED_CURRENCY",
+      "field": "currency",
+      "rule_type": "allowed_value",
+      "reference": "allowed_values.json#currencies",
+      "normalize_before_check": ["trim", "uppercase"],
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "currency must be non-empty and equal to GBP after trimming and uppercasing."
+    },
+    {
+      "rule_id": "R011_VALID_START_DATE",
+      "field": "start_date",
+      "rule_type": "valid_regional_date",
+      "reference": "date_formats.json",
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "start_date must be non-empty and parse as a valid calendar date using the region-specific format.",
+      "observed_failures_baseline": {
+        "England": 110,
+        "Scotland": 110,
+        "Wales": 110
+      }
+    },
+    {
+      "rule_id": "R012_VALID_END_DATE",
+      "field": "end_date",
+      "rule_type": "valid_regional_date",
+      "reference": "date_formats.json",
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "end_date must be non-empty and parse as a valid calendar date using the region-specific format.",
+      "observed_failures_baseline": {
+        "England": 0,
+        "Scotland": 0,
+        "Wales": 0
+      }
+    },
+    {
+      "rule_id": "R013_DATE_ORDER",
+      "field": "end_date",
+      "rule_type": "date_gte_field",
+      "compare_to": "start_date",
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "end_date must be on or after start_date.",
+      "observed_failures_baseline": {
+        "England": 40,
+        "Scotland": 40,
+        "Wales": 40
+      }
+    },
+    {
+      "rule_id": "R014_ALLOWED_STATUS",
+      "field": "status",
+      "rule_type": "allowed_value",
+      "reference": "allowed_values.json#statuses",
+      "normalize_before_check": ["trim", "title_case"],
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "status must be non-empty and match the allowed canonical list after trimming and title-casing."
+    },
+    {
+      "rule_id": "R015_POSTCODE_FORMAT",
+      "field": "postcode",
+      "rule_type": "regex_match_when_present",
+      "pattern": "^[A-Z]{1,2}\\d[A-Z\\d]?\\s\\d[A-Z]{2}$",
+      "normalize_before_check": ["trim", "uppercase", "insert_space_before_last_3_chars"],
+      "regions": ["England", "Scotland"],
+      "severity": "warning",
+      "action": "warn",
+      "description": "When present in England or Scotland, postcode should conform to standard UK postcode format after normalization."
+    },
+    {
+      "rule_id": "R016_BROKER_CODE_FORMAT",
+      "field": "broker_code",
+      "rule_type": "regex_match_when_present",
+      "pattern": "^BRK-\\d{3}$",
+      "normalize_before_check": ["trim", "uppercase"],
+      "regions": ["Scotland"],
+      "severity": "warning",
+      "action": "warn",
+      "description": "When present in Scotland, broker_code should match BRK- followed by 3 digits."
+    },
+    {
+      "rule_id": "R017_RENEWAL_FLAG_BOOLEAN",
+      "field": "renewal_flag",
+      "rule_type": "boolean_token_when_present",
+      "reference": "allowed_values.json#boolean_mappings#renewal_flag",
+      "regions": ["Scotland"],
+      "severity": "critical",
+      "action": "quarantine",
+      "description": "When present in Scotland, renewal_flag must map to true/false using the configured token list."
+    }
+  ]
+}

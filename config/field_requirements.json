@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "description": "Mandatory vs optional canonical fields and regional presence matrix for PolicySync.",
+  "mandatory_fields": [
+    "policy_id",
+    "customer_name",
+    "policy_type",
+    "premium_amount",
+    "currency",
+    "start_date",
+    "end_date",
+    "status",
+    "region"
+  ],
+  "optional_fields": [
+    "customer_id",
+    "postcode",
+    "city",
+    "broker_code",
+    "renewal_flag"
+  ],
+  "etl_derived_fields": [
+    "region",
+    "source_file",
+    "ingestion_timestamp"
+  ],
+  "regional_availability": {
+    "policy_id": {
+      "required_when_present": true,
+      "regions": ["England", "Scotland", "Wales"]
+    },
+    "customer_id": {
+      "required_when_present": false,
+      "regions": ["England"],
+      "notes": "Empty in 807 of 10,000 raw England rows (799 after deduplication). Not provided by Scotland or Wales."
+    },
+    "customer_name": {
+      "required_when_present": true,
+      "regions": ["England", "Scotland", "Wales"]
+    },
+    "policy_type": {
+      "required_when_present": true,
+      "regions": ["England", "Scotland", "Wales"]
+    },
+    "premium_amount": {
+      "required_when_present": true,
+      "regions": ["England", "Scotland", "Wales"]
+    },
+    "currency": {
+      "required_when_present": true,
+      "regions": ["England", "Scotland", "Wales"]
+    },
+    "start_date": {
+      "required_when_present": true,
+      "regions": ["England", "Scotland", "Wales"]
+    },
+    "end_date": {
+      "required_when_present": true,
+      "regions": ["England", "Scotland", "Wales"]
+    },
+    "status": {
+      "required_when_present": true,
+      "regions": ["England", "Scotland", "Wales"]
+    },
+    "postcode": {
+      "required_when_present": false,
+      "regions": ["England", "Scotland"],
+      "notes": "Empty in 314 England rows and 306 Scotland rows. Not provided by Wales."
+    },
+    "city": {
+      "required_when_present": false,
+      "regions": ["Scotland"],
+      "notes": "Empty in 760 Scotland rows. Not provided by England or Wales."
+    },
+    "broker_code": {
+      "required_when_present": false,
+      "regions": ["Scotland"],
+      "notes": "Empty in 479 Scotland rows. Not provided by England or Wales."
+    },
+    "renewal_flag": {
+      "required_when_present": false,
+      "regions": ["Scotland"],
+      "notes": "Populated in all 10,000 Scotland rows with mixed boolean representations. Not provided by England or Wales."
+    }
+  }
+}

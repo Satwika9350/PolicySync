@@ -1,0 +1,122 @@
+{
+  "batch_id": "batch_eng_sco_wal_03cdaa9d2896",
+  "job_name": "policysync-pandas-etl",
+  "status": "SUCCEEDED",
+  "started_at": "2026-12-19T09:30:36.347428+00:00",
+  "completed_at": "2026-12-19T09:30:38.167940+00:00",
+  "duration_seconds": 1.821,
+  "storage": {
+    "local_output_directory": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output",
+    "raw_prefix": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\data",
+    "config_prefix": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\config",
+    "processed_path": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\processed",
+    "quarantine_path": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\quarantine",
+    "audit_path": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\audit\\batch_id=batch_eng_sco_wal_03cdaa9d2896\\processing_summary.json"
+  },
+  "config_versions": {
+    "canonical_schema": "1.0.0",
+    "regional_mappings": "1.0.0",
+    "date_formats": "1.0.0",
+    "field_requirements": "1.0.0",
+    "allowed_values": "1.0.0",
+    "validation_rules": "1.0.0"
+  },
+  "totals": {
+    "input_records": 30000,
+    "valid_records": 27000,
+    "quarantined_records": 3000,
+    "validation_pass_rate_pct": 90.0,
+    "warning_records": 0,
+    "duplicate_policy_id_count": 300
+  },
+  "by_region": {
+    "England": {
+      "region_batch_id": "batch_england_5bd14d5db7df",
+      "content_sha256": "5bd14d5db7df870a250fbfef6a8279f1e30217ad5d7edb0ca1ca58169c8b9990",
+      "source_filename": "England_Policies.csv",
+      "source_path": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\data\\England_Policies.csv",
+      "input_records": 10000,
+      "valid_records": 9000,
+      "quarantined_records": 1000,
+      "validation_pass_rate_pct": 90.0,
+      "warning_records": 0,
+      "quarantine_reason_counts": {
+        "R001_REQUIRED_POLICY_ID": 150,
+        "R003_DUPLICATE_POLICY_ID": 100,
+        "R004_REQUIRED_CUSTOMER_NAME": 100,
+        "R007_REQUIRED_PREMIUM": 100,
+        "R008_NUMERIC_PREMIUM": 200,
+        "R009_POSITIVE_PREMIUM": 200,
+        "R011_VALID_START_DATE": 110,
+        "R013_DATE_ORDER": 40
+      },
+      "warning_counts": {}
+    },
+    "Scotland": {
+      "region_batch_id": "batch_scotland_3b589c7f23e1",
+      "content_sha256": "3b589c7f23e122a538f88f852f1f33fd930e5fd226e42606444f0eee7ca385f1",
+      "source_filename": "Scotland_Policies.csv",
+      "source_path": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\data\\Scotland_Policies.csv",
+      "input_records": 10000,
+      "valid_records": 9000,
+      "quarantined_records": 1000,
+      "validation_pass_rate_pct": 90.0,
+      "warning_records": 0,
+      "quarantine_reason_counts": {
+        "R001_REQUIRED_POLICY_ID": 150,
+        "R003_DUPLICATE_POLICY_ID": 100,
+        "R004_REQUIRED_CUSTOMER_NAME": 100,
+        "R007_REQUIRED_PREMIUM": 100,
+        "R008_NUMERIC_PREMIUM": 200,
+        "R009_POSITIVE_PREMIUM": 200,
+        "R011_VALID_START_DATE": 110,
+        "R013_DATE_ORDER": 40
+      },
+      "warning_counts": {}
+    },
+    "Wales": {
+      "region_batch_id": "batch_wales_b906bc7776f5",
+      "content_sha256": "b906bc7776f5a57ad29f6f95c74a5ccaa5a2841ad9705e62836726c64e1b0fb3",
+      "source_filename": "Wales_Policies.csv",
+      "source_path": "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\data\\Wales_Policies.csv",
+      "input_records": 10000,
+      "valid_records": 9000,
+      "quarantined_records": 1000,
+      "validation_pass_rate_pct": 90.0,
+      "warning_records": 0,
+      "quarantine_reason_counts": {
+        "R001_REQUIRED_POLICY_ID": 150,
+        "R003_DUPLICATE_POLICY_ID": 100,
+        "R004_REQUIRED_CUSTOMER_NAME": 100,
+        "R007_REQUIRED_PREMIUM": 100,
+        "R008_NUMERIC_PREMIUM": 200,
+        "R009_POSITIVE_PREMIUM": 200,
+        "R011_VALID_START_DATE": 110,
+        "R013_DATE_ORDER": 40
+      },
+      "warning_counts": {}
+    }
+  },
+  "quarantine_reason_counts": {
+    "R001_REQUIRED_POLICY_ID": 450,
+    "R003_DUPLICATE_POLICY_ID": 300,
+    "R004_REQUIRED_CUSTOMER_NAME": 300,
+    "R007_REQUIRED_PREMIUM": 300,
+    "R008_NUMERIC_PREMIUM": 600,
+    "R009_POSITIVE_PREMIUM": 600,
+    "R011_VALID_START_DATE": 330,
+    "R013_DATE_ORDER": 120
+  },
+  "warning_counts": {},
+  "execution_mode": "local",
+  "processed_files": [
+    "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\processed\\region=England\\part-00000.parquet",
+    "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\processed\\region=Scotland\\part-00000.parquet",
+    "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\processed\\region=Wales\\part-00000.parquet"
+  ],
+  "quarantine_files": [
+    "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\quarantine\\region=England\\part-00000.parquet",
+    "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\quarantine\\region=Scotland\\part-00000.parquet",
+    "C:\\Users\\hp\\Downloads\\PolicySync_Hackathon\\output\\quarantine\\region=Wales\\part-00000.parquet"
+  ]
+}

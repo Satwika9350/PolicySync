@@ -1,0 +1,6 @@
+status,policy_count,pct_of_valid,total_premium,avg_premium
+Active,16078,59.55,25095110.12,1560.84
+Expired,4921,18.23,7855095.59,1596.24
+Cancelled,2779,10.29,4392889.29,1580.74
+Pending,1872,6.93,3034501.34,1620.99
+Lapsed,1350,5.0,2179796.69,1614.66

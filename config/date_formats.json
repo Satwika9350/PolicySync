@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "target_format": {
+    "strftime": "%Y-%m-%d",
+    "spark_format": "yyyy-MM-dd",
+    "description": "ISO 8601 date format (YYYY-MM-DD)."
+  },
+  "parsing_policy": {
+    "trim_whitespace": true,
+    "strict_calendar_validation": true,
+    "allow_cross_region_fallback": false,
+    "notes": "Each region must be parsed strictly against its own regional format. Invalid calendar dates (e.g., 29/02/2023, 31/09/2023, 32-13-2024) and placeholder tokens (e.g., UNKNOWN, INVALID_DATE, DATE_TBD, NOT-A-DATE, 2024-XX-01) must fail parsing and route the record to quarantine."
+  },
+  "regions": {
+    "England": {
+      "primary_strftime": "%d/%m/%Y",
+      "primary_spark_format": "dd/MM/yyyy",
+      "example": "08/11/2023",
+      "case_insensitive_month": false,
+      "date_columns": {
+        "StartDate": "start_date",
+        "EndDate": "end_date"
+      },
+      "observed_notes": "All valid dates use DD/MM/YYYY (6,064 StartDate and 6,091 EndDate rows have first component > 12; zero rows have second component > 12 among valid slashes)."
+    },
+    "Scotland": {
+      "primary_strftime": "%Y-%m-%d",
+      "primary_spark_format": "yyyy-MM-dd",
+      "example": "2025-04-23",
+      "case_insensitive_month": false,
+      "date_columns": {
+        "Effective_Date": "start_date",
+        "Expiry_Date": "end_date"
+      },
+      "observed_notes": "All valid dates use ISO YYYY-MM-DD."
+    },
+    "Wales": {
+      "primary_strftime": "%d-%b-%Y",
+      "primary_spark_format": "dd-MMM-yyyy",
+      "example": "07-Dec-2022",
+      "case_insensitive_month": true,
+      "date_columns": {
+        "CommencementDate": "start_date",
+        "EndDate": "end_date"
+      },
+      "observed_notes": "Valid dates use DD-Mon-YYYY with mixed month casing (e.g., 20-MAY-2026, 08-jun-2026, 13-mar-2024). Normalize month casing (e.g., title case) before strict parsing."
+    }
+  }
+}
